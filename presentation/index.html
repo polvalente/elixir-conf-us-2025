@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Handoff: an Nx-compatible library for distributed DAGs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="node_modules/reveal.js/dist/reveal.css" />
+    <link
+      rel="stylesheet"
+      href="node_modules/reveal.js/dist/theme/serif.css"
+      id="theme"
+    />
+    <!-- MathJax for LaTeX rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Highlight.js for syntax highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/elixir.min.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', (event) => {
+        document.querySelectorAll('pre code').forEach((block) => {
+          hljs.highlightElement(block);
+        });
+      });
+    </script>
+    <style>
+      .reveal .slide-number {
+        left: 16px !important;
+        right: auto !important;
+        bottom: 16px !important;
+        font-size: 1em !important;
+        background: rgba(0,0,0,0.5) !important;
+        color: #fff !important;
+        padding: 10px 18px !important;
+        border-radius: 8px !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section>
+          <h2>Handoff</h2>
+          <h3>An Nx-compatible library for distributed DAGs</h3>
+          <p>
+            <small>
+              <a href="https://github.com/polvalente" target="_blank" rel="noopener noreferrer">
+                Paulo Valente
+                <br />
+                GitHub: @polvalente
+              </a>
+            </small>
+          </p>
+        </section>
+        <section>
+          <h2>About Me</h2>
+          <ul>
+            <li>Brazilian</li>
+            <li>Electronics and Computer Engineer (UFRJ)</li>
+            <li>Software Engineer at TV Labs (who sponsored all work on Handoff!)</li>
+            <li>Elixir Enthusiast</li>
+            <li>Nx and gRPC Core Team Member</li>
+          </ul>
+        </section>
+        <!-- Introduction Slide -->
+        <section>
+          <h2>Introduction</h2>
+          <ul>
+            <li>What is Handoff?</li>
+            <li>What is a DAG?</li>
+            <li>First Steps with Handoff</li>
+            <li>Resource Capacity and Allocation</li>
+            <li>Diving Deeper on Handoff Usage</li>
+            <li>Function Collocation</li>
+            <li>Handoff.Function.Argument</li>
+            <li>Closing Remarks</li>
+          </ul>
+        </section>
+        <!-- What are matrices? Slide -->
+        <section>
+          <h2>What is Handoff?</h2>
+          <ul>
+            <li>Library for defining and executing distributed DAGs</li>
+            <li>Created to solve the problem of splitting and distributing Nx functions</li>
+            <li>Can be found at <a href="https://github.com/polvalente/handoff">https://github.com/polvalente/handoff</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>What is a DAG?</h2>
+          <ul>
+            <li>For our purposes, a DAG is simply a collection of functions that can depend on each other's results</li>
+            <ul>
+              <li>D (Directed): One function depends on another</li>
+              <li>A (Acyclic): There is no loop in the graph</li>
+              <li>G (Graph): The collection of functions and dependency directions themselves</li>
+            </ul>
+          </ul>
+        </section>
+        <section>
+          <h2>What is a DAG?</h2>
+          <h3>This is a DAG</h3>
+          <img
+            src="images/dag/dag.png"
+            alt="DAG"
+            style="max-width: 100%; height: 400px; background: white"
+          />
+        </section>
+        <section>
+          <h2>What is a DAG?</h2>
+          <h3>This is not a DAG!</h3>
+          <img
+            src="images/dag/not_dag.png"
+            alt="Not a DAG"
+            style="max-width: 100%; height: 400px; background: white"
+          />
+        </section>
+        <section>
+          <h2>First Steps with Handoff</h2>
+          <h3>Livebook demo time!</h3>
+        </section>
+        <!-- Conclusion Slide -->
+        <section>
+          <h2>Conclusion</h2>
+          <ul>
+            <li>Handoff is still early stage, but is already useful</li>
+            <li>Contributions are welcome!</li>
+            <li>Handoff can already be used to distribute Nx functions (check out the livebook in Handoff's docs!)</li>
+            <li>
+              Code and presentation available on GitHub at
+              <br />
+              polvalente/elixir-conf-2025
+            </li>
+          </ul>
+        </section>
+        <!-- Thank You Slide -->
+        <section>
+          <h2>Thank you!</h2>
+          <p>
+            Questions? <br />
+            <p style="font-size: 0.8em; color: #888">
+              Or reach out later:
+              <br />
+              X and GitHub: @polvalente
+              <br />
+              BlueSky: @polvalente.social
+            </p>
+          </p>
+        </section>
+      </div>
+    </div>
+    <script src="node_modules/reveal.js/dist/reveal.js"></script>
+    <script>
+      Reveal.initialize({
+        slideNumber: 'c/t'
+      });
+      // Configurable link URL via query param
+      function getQueryParam(name) {
+        const url = new URL(window.location.href);
+        return url.searchParams.get(name);
+      }
+      const livebookUrl = getQueryParam("iframe_url");
+      if (livebookUrl) {
+        document.getElementById("livebook-link").href = livebookUrl;
+      }
+    </script>
+  </body>
+</html>
