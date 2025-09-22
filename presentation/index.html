@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <title>Handoff: an Nx-compatible library for distributed DAGs</title>
+    <title>Pensando em Funções: Como a Programação Funcional Remodela o Design de Sistemas</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="node_modules/reveal.js/dist/reveal.css" />
     <link
@@ -39,9 +39,10 @@
   <body>
     <div class="reveal">
       <div class="slides">
+        <!-- Title Slide -->
         <section>
-          <h2>Handoff</h2>
-          <h3>An Nx-compatible library for distributed DAGs</h3>
+          <h2>Pensando em Funções</h2>
+          <h3>Como a Programação Funcional Transforma o Design de Sistemas</h3>
           <p>
             <small>
               <a href="https://github.com/polvalente" target="_blank" rel="noopener noreferrer">
@@ -52,99 +53,759 @@
             </small>
           </p>
         </section>
+
+        <!-- Opening Hook -->
         <section>
-          <h2>About Me</h2>
+          <p>Por que alguns problemas são mais fáceis de se resolver em certas linguagens de programação?</p>
+        </section>
+
+        <!-- About Me -->
+        <section>
+          <h2>Introdução</h2>
           <ul>
-            <li>Brazilian</li>
-            <li>Electronics and Computer Engineer (UFRJ)</li>
-            <li>Software Engineer at TV Labs (who sponsored all work on Handoff!)</li>
-            <li>Elixir Enthusiast</li>
-            <li>Nx and gRPC Core Team Member</li>
+            <li>Engenheiro Eletrônico e de Computação (UFRJ)</li>
+            <li>Engenheiro de Software na TV Labs</li>
+            <li>Entusiasta de Elixir, trabalho com a linguagem há 7 anos</li>
+            <li>Membro do Core Team do Nx (Numerical Elixir) e do gRPC</li>
           </ul>
         </section>
-        <!-- Introduction Slide -->
+
         <section>
-          <h2>Introduction</h2>
+          <h2>O que vamos ver hoje</h2>
           <ul>
-            <li>What is Handoff?</li>
-            <li>What is a DAG?</li>
-            <li>First Steps with Handoff</li>
-            <li>Resource Capacity and Allocation</li>
-            <li>Diving Deeper on Handoff Usage</li>
-            <li>Function Collocation</li>
-            <li>Handoff.Function.Argument</li>
-            <li>Closing Remarks</li>
-          </ul>
-        </section>
-        <!-- What are matrices? Slide -->
-        <section>
-          <h2>What is Handoff?</h2>
-          <ul>
-            <li>Library for defining and executing distributed DAGs</li>
-            <li>Created to solve the problem of splitting and distributing Nx functions</li>
-            <li>Can be found at <a href="https://github.com/polvalente/handoff">https://github.com/polvalente/handoff</a></li>
-          </ul>
-        </section>
-        <section>
-          <h2>What is a DAG?</h2>
-          <ul>
-            <li>For our purposes, a DAG is simply a collection of functions that can depend on each other's results</li>
+            <li>Três dos Princípios da Programação Funcional</li>
             <ul>
-              <li>D (Directed): One function depends on another</li>
-              <li>A (Acyclic): There is no loop in the graph</li>
-              <li>G (Graph): The collection of functions and dependency directions themselves</li>
+              <li><strong>Imutabilidade de dados</strong></li>
+              <li><strong>Funções puras</strong></li>
+              <li><strong>Funções de ordem superior</strong></li>
             </ul>
+            <li>Como todos esses princípios se interconectam</li>
           </ul>
         </section>
+
+        <!-- Part 1: Data Immutability -->
         <section>
-          <h2>What is a DAG?</h2>
-          <h3>This is a DAG</h3>
-          <img
-            src="images/dag/dag.png"
-            alt="DAG"
-            style="max-width: 100%; height: 400px; background: white"
-          />
+          <h1>Parte 1</h1>
+          <h2>Imutabilidade de Dados</h2>
+        </section>
+
+        <section>
+          <h2>O Que É Imutabilidade?</h2>
+          <p><strong>Definição:</strong> Dados que não podem ser alterados após a criação</p>
         </section>
         <section>
-          <h2>What is a DAG?</h2>
-          <h3>This is not a DAG!</h3>
-          <img
-            src="images/dag/not_dag.png"
-            alt="Not a DAG"
-            style="max-width: 100%; height: 400px; background: white"
-          />
+          <h2>O Que É Imutabilidade?</h2>
+          <div>
+            <h3>Elixir</h3>
+            <pre><code class="elixir">
+list = [1, 2, 3]
+new_list = [0 | list]  # Cria nova lista, original inalterada
+IO.inspect(list)       # [1, 2, 3] - ainda intacta!
+            </code></pre>
+          </div>
         </section>
         <section>
-          <h2>First Steps with Handoff</h2>
-          <h3>Livebook demo time!</h3>
+          <h2>O Que É Imutabilidade?</h2>
+          <div>
+            <h3>Python</h3>
+            <pre><code class="python">
+list = [1, 2, 3]
+list.insert(0, 0)  # Modifica a lista existente
+print(list)        # [0, 1, 2, 3] - original perdida!
+            </code></pre>
+          </div>
         </section>
-        <!-- Conclusion Slide -->
         <section>
-          <h2>Conclusion</h2>
+          <h2>O Que É Imutabilidade?</h2>
+          <div>
+            <h3>Python</h3>
+            <pre><code class="python">
+def append_to_list(item, list=[]):
+    list.append(item)
+    return list
+
+append_to_list(0)  # [0]
+append_to_list(1)  # [0, 1]
+            </code></pre>
+          </div>
+        </section>
+
+        <section>
+          <h2>Gerenciamento de Estado</h2>
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.8em;  background-color: #f5f5f5;">
+            <thead>
+              <tr>
+                <th style="border: 1px solid #ddd; padding: 12px; text-align: left;">Orientado a Objetos</th>
+                <th style="border: 1px solid #ddd; padding: 12px; text-align: left;">Funcional</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="border: 1px solid #ddd; padding: 12px; vertical-align: top;">Objetos mantêm e modificam estado interno</td>
+                <td style="border: 1px solid #ddd; padding: 12px; vertical-align: top;">Funções não mantém estado por si só</td>
+              </tr>
+              <tr>
+                <td style="border: 1px solid #ddd; padding: 12px; vertical-align: top;">Estado compartilhado entre métodos</td>
+                <td style="border: 1px solid #ddd; padding: 12px; vertical-align: top;">Passagens por referência não permitem mutação</td>
+              </tr>
+              <tr>
+                <td style="border: 1px solid #ddd; padding: 12px; vertical-align: top;">Difícil rastrear modificações no código</td>
+                <td style="border: 1px solid #ddd; padding: 12px; vertical-align: top;">Todas as modificações são explícitas (ex: reatribuição de variável)</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>Exemplo</h2>
+          <h3>Carrinho de Compras</h3>
+        </section>
+        <section>
+          <h3>Python</h3>
+          <pre><code class="python">
+class ShoppingCart:
+    def __init__(self):
+        self.items = []
+        self.total = 0
+
+    def add_item(self, item, price):
+        self.items.append(item)  # Mutação!
+        self.total += price      # Mutação!
+
+    def remove_item(self, item, price):
+        self.items.remove(item)  # Mutação!
+        self.total -= price      # Mutação!
+          </code></pre>
+        </section>
+
+        <section>
+          <h3>Elixir</h3>
+          <pre><code class="elixir">
+defmodule ShoppingCart do
+  defstruct items: [], total: 0
+  def add_item(%__MODULE__{items: items, total: total}, item, price) do
+    %__MODULE__{
+      items: [item | items],     # Nova lista
+      total: total + price       # Novo total
+    }
+  end
+  def remove_item(%__MODULE__{items: items, total: total}, item, price) do
+    %__MODULE__{
+      items: List.delete(items, item),  # Nova lista
+      total: total - price              # Novo total
+    }
+  end
+end
+          </code></pre>
+        </section>
+
+        <section>
+          <h2>Implicações para Concorrência</h2>
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.8em; background-color: #f5f5f5;">
+            <thead>
+              <tr>
+                <th style="border: 1px solid #ddd; padding: 12px; text-align: left;">Orientado a Objetos</th>
+                <th style="border: 1px solid #ddd; padding: 12px; text-align: left;">Elixir</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="border: 1px solid #ddd; padding: 12px; vertical-align: top;">
+                  <ul>
+                    <li>Estado em um processo é acessível por threads concorrentes</li>
+                    <li>Locks são necessários para garantir acesso único e atomicidade</li>
+                  </ul>
+                <td style="border: 1px solid #ddd; padding: 12px; vertical-align: top;">
+                  <ul>
+                    <li>Processo BEAM (green thread) garante acesso único aos dados</li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>Quando Mutabilidade Faz Sentido</h2>
           <ul>
-            <li>Handoff is still early stage, but is already useful</li>
-            <li>Contributions are welcome!</li>
-            <li>Handoff can already be used to distribute Nx functions (check out the livebook in Handoff's docs!)</li>
-            <li>
-              Code and presentation available on GitHub at
-              <br />
-              polvalente/elixir-conf-2025
-            </li>
+            <li><strong>Cálculos de alto desempenho:</strong> Simulações de jogos, Machine Learning, etc</li>
+            <li><strong>Ambientes com restrição de memória:</strong> Sistemas embarcados</li>
           </ul>
         </section>
+        <section>
+          <ul>
+            <li>Mas mesmo nesses casos, considere encapsular a mutabilidade em fronteiras bem definidas.</li>
+            <li>Exemplo: Nx tem interface funcional, mas internamente <em>pode</em> usar mutação</li>
+          </ul>
+        </section>
+
+        <!-- Part 2: Pure Functions -->
+        <section>
+          <h1>Parte 2</h1>
+          <h2>Funções Puras</h2>
+        </section>
+
+        <section>
+          <h2>O Que São Funções Puras?</h2>
+          <p><strong>Definição:</strong> Mesma entrada → mesma saída, sem efeitos colaterais</p>
+        </section>
+        <section>
+          <div>
+            <h3>Função Pura</h3>
+            <pre><code class="elixir">
+def add_noise(number, prng_state) do
+  {rand, prng_state} = generate_next_number(prng_state)
+  {number + rand, prng_state}
+end
+            </code></pre>
+          </div>
+          <div>
+            <h3>Função Impura</h3>
+            <pre><code class="elixir">
+def add_noise(number) do
+  rand = :rand.uniform()  # Efeito colateral, depende de estado externo!
+  number + rand
+end
+            </code></pre>
+          </div>
+        </section>
+
+        <section>
+          <h2>Separabilidade de Código</h2>
+          <h3>Python</h3>
+          <pre><code class="python">
+class User:
+...
+def update_name(self, new_name):
+    if not self.validate_name(new_name):
+        raise ValueError("Invalid name")
+    self.name = new_name
+    self.updated_at = datetime.now()
+    self.save_to_db()
+    self.send_update_notification()
+          </code></pre>
+        </section>
+        <section>
+          <h3>Elixir</h3>
+          <pre><code class="elixir">
+def update_name(user, new_name) do
+with :ok <- validate_name_change(user, new_name),
+    {:ok, user_with_name} <- set_name(user, new_name),
+    {:ok, user_with_timestamp} <- update_timestamp(user_with_name),
+    :ok <- save_to_db(user_with_timestamp),
+    :ok <- send_notification(user_with_timestamp) do
+{:ok, user_with_timestamp}
+end
+end
+          </code></pre>
+        </section>
+
+        <section>
+          <h3>Quando Efeitos Colaterais São Necessários</h3>
+          <ul>
+            <li><strong>Operações de I/O:</strong> Bancos de dados, APIs, arquivos</li>
+            <li><strong>Pontos de integração:</strong> Comunicação entre sistemas</li>
+          </ul>
+          <p>A chave é isolar <strong>efeitos colaterais nas bordas do sistema</strong> e manter o <strong>núcleo puro</strong>.</p>
+        </section>
+
+        <section>
+          <h3>Padrão: Núcleo Puro, API Impura</h3>
+          <pre><code class="elixir">
+defmodule CoreLogic do
+  def calculate_total(items, tax_rate, discount) do
+    items
+    |> Enum.map(&(&1.price * &1.quantity))
+    |> Enum.sum()
+    |> apply_discount(discount)
+    |> apply_tax(tax_rate)
+  end
+end
+</code></pre>
+</section>
+<section>
+<pre><code class="elixir">
+# API Impura - efeitos colaterais
+defmodule UserAPI do
+  def create_order(params) do
+    with {:ok, items} <- fetch_items(params.item_ids),
+         {:ok, tax_rate} <- fetch_tax_rate(params.location),
+         total <- CoreLogic.calculate_total(items, tax_rate, params.discount),
+         {:ok, order} <- save_order(total, items) do
+      send_confirmation_email(order)
+      {:ok, order}
+    end
+  end
+end
+          </code></pre>
+        </section>
+
+        <!-- Part 3: Higher-Order Functions -->
+        <section>
+          <h1>Parte 3</h1>
+          <h2>Funções de Ordem Superior</h2>
+        </section>
+
+        <section>
+          <h2>O Que São Funções de Ordem Superior?</h2>
+          <p><strong>Definição:</strong> Funções que recebem ou retornam outras funções</p>
+        </section>
+        <section>
+          <h3>Função como Parâmetro</h3>
+          <pre><code class="elixir">
+Enum.map([1, 2, 3], fn x -> x * 2 end)
+# [2, 4, 6]
+          </code></pre>
+        </section>
+        <section>
+          <h3>Função que Retorna Função</h3>
+          <pre><code class="elixir">
+def multiplier(factor), do: fn x -> x * factor end
+
+double = multiplier(2)
+double.(5)  # 10
+          </code></pre>
+        </section>
+
+        <section>
+          <h2>Polimorfismo</h2>
+          <h3>Python (Herança/Interfaces)</h3>
+          <pre><code class="python">
+from abc import ABC, abstractmethod
+
+class PaymentProcessor(ABC):
+    @abstractmethod
+    def process(self, amount): pass
+
+class CreditCardProcessor(PaymentProcessor):
+    def process(self, amount):
+        return f"Processing ${amount} via credit card"
+
+class PayPalProcessor(PaymentProcessor):
+    def process(self, amount):
+        return f"Processing ${amount} via PayPal"
+
+def handle_payment(processor: PaymentProcessor, amount):
+    return processor.process(amount)
+          </code></pre>
+        </section>
+
+        <section>
+          <h2>Polimorfismo Redefinido</h2>
+          <h3>Elixir (Comportamento como Dados)</h3>
+          <pre><code class="elixir">
+defmodule PaymentProcessor do
+  def process_credit_card(amount), do: "Processing $#{amount} via credit card"
+  def process_paypal(amount), do: "Processing $#{amount} via PayPal"
+  def process_bitcoin(amount), do: "Processing $#{amount} via Bitcoin"
+
+  def handle_payment(payment_fn, amount) do
+    payment_fn.(amount)
+  end
+end
+
+# Uso
+PaymentProcessor.handle_payment(&PaymentProcessor.process_credit_card/1, 100)
+PaymentProcessor.handle_payment(&PaymentProcessor.process_paypal/1, 50)
+
+# Ou criar funções dinamicamente
+processors = [
+  &PaymentProcessor.process_credit_card/1,
+  &PaymentProcessor.process_paypal/1
+]
+          </code></pre>
+        </section>
+
+        <section>
+          <h2>Revolução no Reuso de Código</h2>
+          <h3>Python (Hierarquias de Herança)</h3>
+          <pre><code class="python">
+class Validator(ABC):
+    @abstractmethod
+    def validate(self, value): pass
+
+class EmailValidator(Validator):
+    def validate(self, email):
+        return "@" in email
+
+class PasswordValidator(Validator):
+    def validate(self, password):
+        return len(password) >= 8
+
+class CompositeValidator(Validator):
+    def __init__(self, validators):
+        self.validators = validators
+
+    def validate(self, value):
+        return all(v.validate(value) for v in self.validators)
+          </code></pre>
+        </section>
+
+        <section>
+          <h2>Revolução no Reuso de Código</h2>
+          <h3>Elixir (Composição de Funções)</h3>
+          <pre><code class="elixir">
+defmodule Validators do
+  def email?(email), do: String.contains?(email, "@")
+  def min_length?(text, min), do: String.length(text) >= min
+  def has_number?(text), do: Regex.match?(~r/\d/, text)
+  def has_uppercase?(text), do: Regex.match?(~r/[A-Z]/, text)
+
+  def compose(validators) do
+    fn value ->
+      Enum.all?(validators, fn validator -> validator.(value) end)
+    end
+  end
+end
+
+# Uso - componha validações dinamicamente
+password_validator = Validators.compose([
+  &Validators.min_length?(&1, 8),
+  &Validators.has_number?/1,
+  &Validators.has_uppercase?/1
+])
+
+password_validator.("MyPass123")  # true
+          </code></pre>
+        </section>
+
+        <section>
+          <h2>Filosofia de Processamento de Dados</h2>
+          <h3>Python (Padrões Iterator/Visitor)</h3>
+          <pre><code class="python">
+class UserAnalytics:
+    def __init__(self, users):
+        self.users = users
+
+    def filter_active(self):
+        return [u for u in self.users if u.is_active]
+
+    def get_emails(self):
+        return [u.email for u in self.users]
+
+    def count_by_country(self):
+        countries = {}
+        for user in self.users:
+            countries[user.country] = countries.get(user.country, 0) + 1
+        return countries
+
+analytics = UserAnalytics(users)
+active_emails = analytics.filter_active().get_emails()
+          </code></pre>
+        </section>
+
+        <section>
+          <h2>Filosofia de Processamento de Dados</h2>
+          <h3>Elixir (Pipelines Map/Filter/Reduce)</h3>
+          <pre><code class="elixir">
+users
+|> Enum.filter(&(&1.is_active))
+|> Enum.map(&(&1.email))
+
+users
+|> Enum.group_by(&(&1.country))
+|> Enum.map(fn {country, users} -> {country, length(users)} end)
+|> Enum.into(%{})
+
+# Ou de forma mais concisa
+users
+|> Stream.filter(&(&1.is_active))
+|> Stream.map(&(&1.email))
+|> Stream.map(&String.downcase/1)
+|> Enum.take(100)  # Lazy evaluation!
+          </code></pre>
+        </section>
+
+        <section>
+          <h2>Quando Objetos São Excelentes</h2>
+          <ul>
+            <li><strong>Entidades com estado rico:</strong> Personagens de jogos, componentes de UI</li>
+            <li><strong>Modelos de domínio complexos:</strong> Sistemas com comportamentos profundos</li>
+            <li><strong>Encapsulamento de protocolos:</strong> Máquinas de estado complexas</li>
+            <li><strong>APIs que modelam "coisas":</strong> Quando a metáfora de objeto é natural</li>
+          </ul>
+          <div class="fragment">
+            <p><em>A chave é escolher a ferramenta certa para cada problema, não dogma.</em></p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Benefícios das Funções de Ordem Superior</h2>
+          <ul>
+            <li class="fragment"><strong>Flexibilidade extrema:</strong> Comportamento como parâmetro</li>
+            <li class="fragment"><strong>Reuso sem herança:</strong> Composição de funcionalidades</li>
+            <li class="fragment"><strong>Código mais conciso:</strong> Menos boilerplate</li>
+            <li class="fragment"><strong>Lazy evaluation:</strong> Processamento sob demanda</li>
+            <li class="fragment"><strong>Paralelização natural:</strong> Map/reduce distribuído</li>
+          </ul>
+        </section>
+
+        <!-- Part 4: The Compound Effect -->
+        <section>
+          <h1>Parte 4</h1>
+          <h2>O Efeito Composto</h2>
+        </section>
+
+        <section>
+          <h2>Como os Princípios Se Reforçam</h2>
+          <div class="fragment">
+            <h3>A Sinergia</h3>
+            <p><strong>Dados Imutáveis</strong> + <strong>Funções Puras</strong> + <strong>Funções de Ordem Superior</strong></p>
+          </div>
+          <div class="fragment">
+            <h3>Propriedades Emergentes</h3>
+            <ul>
+              <li>Concorrência massiva sem locks</li>
+              <li>Composição infinita de comportamentos</li>
+              <li>Debugging através de transformações</li>
+              <li>Otimizações agressivas do compilador</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>Estudo de Caso: Paradigmas ML/Data Science</h2>
+          <h3>NumPy/PyTorch (OOP) vs Nx/Axon (Funcional)</h3>
+        </section>
+
+        <section>
+          <h2>A Complexidade Stateful (PyTorch)</h2>
+          <pre><code class="python">
+# PyTorch - Gerenciando estado mutável em todo lugar
+model = MyModel()
+optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
+scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=10)
+scaler = torch.cuda.amp.GradScaler()
+
+# Loop de treinamento com mutação a cada passo
+for epoch in range(num_epochs):
+    model.train()  # Muda estado do modelo
+    for batch in dataloader:
+        optimizer.zero_grad()        # Muta estado do optimizer
+
+        with torch.cuda.amp.autocast():
+            outputs = model(batch)   # Pesos do modelo podem mudar
+            loss = criterion(outputs, targets)
+
+        scaler.scale(loss).backward()  # Muta gradientes
+        scaler.step(optimizer)         # Muta pesos do modelo
+        scaler.update()                # Muta estado do scaler
+        scheduler.step()               # Muta learning rate
+          </code></pre>
+        </section>
+
+        <section>
+          <h2>A Abordagem Funcional (Axon)</h2>
+          <pre><code class="elixir">
+# Axon - Funções puras e dados imutáveis
+model =
+  Axon.input("input")
+  |> Axon.dense(128, activation: :relu)
+  |> Axon.dropout()
+  |> Axon.dense(10, activation: :softmax)
+
+# Configuração do optimizer como dados imutáveis
+optimizer = Polaris.Optimizers.adam(learning_rate: 0.001)
+
+# Passo de treinamento como função pura
+defp train_step(model, params, optimizer_state, batch) do
+  {loss, gradients} = value_and_grad(model, params, batch)
+  {updates, new_optimizer_state} = Polaris.Updates.apply(optimizer, gradients, optimizer_state)
+  new_params = Polaris.Updates.apply_updates(params, updates)
+  {new_params, new_optimizer_state, loss}
+end
+          </code></pre>
+        </section>
+
+        <section>
+          <h2>A Abordagem Funcional (Axon) - Continuação</h2>
+          <pre><code class="elixir">
+# Loop de treinamento com threading explícito de estado
+{final_params, _final_opt_state} =
+  Enum.reduce(batches, {initial_params, initial_opt_state},
+    fn batch, {params, opt_state} ->
+      {new_params, new_opt_state, _loss} =
+        train_step(model, params, opt_state, batch)
+      {new_params, new_opt_state}
+    end)
+          </code></pre>
+        </section>
+
+        <section>
+          <h2>Por Que Isso Importa?</h2>
+          <div style="display: flex; justify-content: space-between;">
+            <div style="width: 45%;">
+              <h3>PyTorch</h3>
+              <ul>
+                <li>Rastrear 5+ objetos mutáveis</li>
+                <li>Mudanças de estado ocultas</li>
+                <li>Potenciais race conditions</li>
+                <li>Debugging complexo</li>
+              </ul>
+            </div>
+            <div style="width: 45%;">
+              <h3>Axon</h3>
+              <ul>
+                <li>Threading explícito de estado</li>
+                <li>Todas as transformações visíveis</li>
+                <li>Naturalmente paralelizável</li>
+                <li>Estado sempre consistente</li>
+              </ul>
+            </div>
+          </div>
+          <div class="fragment">
+            <p><strong>Insight Chave:</strong> Mesmo em ML crítico para performance, princípios funcionais tornam o gerenciamento de estado explícito e previsível.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Emergência Arquitetural</h2>
+          <h3>Dos Princípios aos Padrões</h3>
+          <ul>
+            <li class="fragment"><strong>Modelo de Atores:</strong> Como a imutabilidade permite message passing</li>
+            <li class="fragment"><strong>Arquitetura de Pipeline:</strong> Funções puras como estágios composáveis</li>
+            <li class="fragment"><strong>Árvores de Supervisão:</strong> "Let it crash" como estratégia de tratamento de erros</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Comparação Arquitetural Real</h2>
+          <div style="display: flex; justify-content: space-between;">
+            <div style="width: 45%;">
+              <h3>Tradicional</h3>
+              <ul>
+                <li>Arquitetura em camadas</li>
+                <li>Estado mutável compartilhado</li>
+                <li>Locks para coordenação</li>
+                <li>Tratamento defensivo de erros</li>
+              </ul>
+            </div>
+            <div style="width: 45%;">
+              <h3>Funcional</h3>
+              <ul>
+                <li>Pipelines de transformação</li>
+                <li>Processos isolados</li>
+                <li>Message passing sem locks</li>
+                <li>"Fail fast" com recuperação</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Estudo de Caso Elixir: Concorrência Massiva</h2>
+          <h3>A Filosofia "Let It Crash"</h3>
+          <ul>
+            <li class="fragment"><strong>Por que funciona:</strong> Dados imutáveis + processos isolados</li>
+            <li class="fragment"><strong>Contraste:</strong> Programação defensiva em sistemas mutáveis</li>
+          </ul>
+          <div class="fragment">
+            <h3>Concorrência por Padrão</h3>
+            <ul>
+              <li>Milhões de processos leves</li>
+              <li>Sem locks, sem estado compartilhado, sem race conditions</li>
+              <li>Isolamento de falhas natural</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>Números Reais: O Que Isso Permite</h2>
+          <ul>
+            <li class="fragment"><strong>WhatsApp:</strong> 2 bilhões de usuários com 50 engenheiros (Erlang/Elixir)</li>
+            <li class="fragment"><strong>Discord:</strong> 5 milhões de usuários simultâneos por servidor</li>
+            <li class="fragment"><strong>PagerDuty:</strong> 99.99% uptime com arquitetura funcional</li>
+            <li class="fragment"><strong>Bleacher Report:</strong> 8x redução no uso de servidores</li>
+          </ul>
+          <div class="fragment">
+            <p><em>Esses números não são apenas sobre performance - são sobre simplicidade arquitetural.</em></p>
+          </div>
+        </section>
+
+        <section>
+          <h2>O Padrão Emergente</h2>
+          <pre><code class="elixir">
+# Sistema de chat em tempo real
+defmodule ChatRoom do
+  use GenServer
+
+  # Estado imutável
+  defstruct users: %{}, messages: []
+
+  # Funções puras para transformações
+  def add_user(%__MODULE__{users: users} = state, user) do
+    %{state | users: Map.put(users, user.id, user)}
+  end
+
+  def add_message(%__MODULE__{messages: messages} = state, message) do
+    %{state | messages: [message | messages]}
+  end
+
+  # Coordenação através de message passing
+  def handle_cast({:join, user}, state) do
+    new_state = add_user(state, user)
+    broadcast_user_joined(user)
+    {:noreply, new_state}
+  end
+end
+          </code></pre>
+        </section>
+
+        <!-- Closing -->
+        <section>
+          <h2>Insight Chave</h2>
+          <h3>Paradigmas não são apenas sintaxe—são filosofias de design</h3>
+          <div class="fragment">
+            <p>Cada abordagem otimiza para diferentes tipos de complexidade:</p>
+            <ul>
+              <li><strong>OOP:</strong> Excelente para modelar entidades complexas</li>
+              <li><strong>FP:</strong> Excelente para transformações de dados e concorrência</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>Principais Takeaways</h2>
+          <ul>
+            <li class="fragment"><strong>Imutabilidade</strong> elimina uma classe inteira de bugs</li>
+            <li class="fragment"><strong>Funções puras</strong> simplificam testes e raciocínio</li>
+            <li class="fragment"><strong>Funções de ordem superior</strong> oferecem flexibilidade sem herança</li>
+            <li class="fragment"><strong>Juntos</strong>, eles criam propriedades emergentes poderosas</li>
+          </ul>
+          <div class="fragment">
+            <p><em>A escolha do paradigma molda fundamentalmente como você pensa sobre problemas.</em></p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Call to Action</h2>
+          <h3>Experimente pensar funcionalmente sobre seu próximo problema de design</h3>
+          <div class="fragment">
+            <p>Perguntas para se fazer:</p>
+            <ul>
+              <li>"E se eu não pudesse mutar esse estado?"</li>
+              <li>"Como posso tornar essa função pura?"</li>
+              <li>"Posso passar comportamento como parâmetro?"</li>
+            </ul>
+          </div>
+        </section>
+
         <!-- Thank You Slide -->
         <section>
-          <h2>Thank you!</h2>
+          <h2>Obrigado!</h2>
           <p>
-            Questions? <br />
+            Perguntas? <br />
             <p style="font-size: 0.8em; color: #888">
-              Or reach out later:
+              Ou entre em contato depois:
               <br />
-              X and GitHub: @polvalente
+              X e GitHub: @polvalente
               <br />
               BlueSky: @polvalente.social
             </p>
           </p>
+          <div class="fragment">
+            <p><em>"Como isso ficaria no seu projeto atual?"</em></p>
+          </div>
         </section>
       </div>
     </div>
