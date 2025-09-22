@@ -34,6 +34,58 @@
         padding: 10px 18px !important;
         border-radius: 8px !important;
       }
+
+      /* Enable scrolling for code blocks with overflow content */
+      .reveal pre {
+        max-height: 400px;
+        overflow-y: auto;
+        overflow-x: auto;
+        border: 1px solid #ddd;
+        scrollbar-width: thin; /* Firefox */
+      }
+
+      /* Custom scrollbar styling for code blocks */
+      .reveal pre::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+
+      .reveal pre::-webkit-scrollbar-track {
+        background: rgba(0,0,0,0.1);
+        border-radius: 4px;
+      }
+
+      .reveal pre::-webkit-scrollbar-thumb {
+        background: rgba(0,0,0,0.3);
+        border-radius: 4px;
+      }
+
+      .reveal pre::-webkit-scrollbar-thumb:hover {
+        background: rgba(0,0,0,0.5);
+      }
+
+      /* Ensure code blocks don't break slide layout */
+      .reveal pre code {
+        max-height: none;
+        white-space: pre;
+      }
+
+      /* Custom text size classes */
+      .reveal .small {
+        font-size: 0.8em;
+      }
+
+      .reveal .smaller {
+        font-size: 0.7em;
+      }
+
+      .reveal .large {
+        font-size: 1.2em;
+      }
+
+      .reveal .larger {
+        font-size: 1.4em;
+      }
     </style>
   </head>
   <body>
@@ -391,8 +443,8 @@ def handle_payment(processor: PaymentProcessor, amount):
         </section>
 
         <section>
-          <h2>Polimorfismo Redefinido</h2>
-          <h3>Elixir (Comportamento como Dados)</h3>
+          <h2>Polimorfismo</h2>
+          <h3>Elixir</h3>
           <pre><code class="elixir">
 defmodule PaymentProcessor do
   def process_credit_card(amount), do: "Processing $#{amount} via credit card"
@@ -407,18 +459,12 @@ end
 # Uso
 PaymentProcessor.handle_payment(&PaymentProcessor.process_credit_card/1, 100)
 PaymentProcessor.handle_payment(&PaymentProcessor.process_paypal/1, 50)
-
-# Ou criar funções dinamicamente
-processors = [
-  &PaymentProcessor.process_credit_card/1,
-  &PaymentProcessor.process_paypal/1
-]
           </code></pre>
         </section>
 
         <section>
-          <h2>Revolução no Reuso de Código</h2>
-          <h3>Python (Hierarquias de Herança)</h3>
+          <h2>Reuso de Código</h2>
+          <h3>Python</h3>
           <pre><code class="python">
 class Validator(ABC):
     @abstractmethod
@@ -438,12 +484,16 @@ class CompositeValidator(Validator):
 
     def validate(self, value):
         return all(v.validate(value) for v in self.validators)
+
+validators = [PasswordValidator(), EmailValidator()]
+
+CompositeValidator(validators).validate("MyPass123")
           </code></pre>
         </section>
 
         <section>
-          <h2>Revolução no Reuso de Código</h2>
-          <h3>Elixir (Composição de Funções)</h3>
+          <h2>Reuso de Código</h2>
+          <h3>Elixir</h3>
           <pre><code class="elixir">
 defmodule Validators do
   def email?(email), do: String.contains?(email, "@")
@@ -451,127 +501,51 @@ defmodule Validators do
   def has_number?(text), do: Regex.match?(~r/\d/, text)
   def has_uppercase?(text), do: Regex.match?(~r/[A-Z]/, text)
 
-  def compose(validators) do
-    fn value ->
-      Enum.all?(validators, fn validator -> validator.(value) end)
-    end
+  def validate(validators, value) do
+    Enum.all?(validators, fn validator -> validator.(value) end)
   end
 end
 
-# Uso - componha validações dinamicamente
-password_validator = Validators.compose([
+Validators.validate([
   &Validators.min_length?(&1, 8),
   &Validators.has_number?/1,
   &Validators.has_uppercase?/1
-])
-
-password_validator.("MyPass123")  # true
+], "MyPass123") # resultado true ou false
           </code></pre>
-        </section>
-
-        <section>
-          <h2>Filosofia de Processamento de Dados</h2>
-          <h3>Python (Padrões Iterator/Visitor)</h3>
-          <pre><code class="python">
-class UserAnalytics:
-    def __init__(self, users):
-        self.users = users
-
-    def filter_active(self):
-        return [u for u in self.users if u.is_active]
-
-    def get_emails(self):
-        return [u.email for u in self.users]
-
-    def count_by_country(self):
-        countries = {}
-        for user in self.users:
-            countries[user.country] = countries.get(user.country, 0) + 1
-        return countries
-
-analytics = UserAnalytics(users)
-active_emails = analytics.filter_active().get_emails()
-          </code></pre>
-        </section>
-
-        <section>
-          <h2>Filosofia de Processamento de Dados</h2>
-          <h3>Elixir (Pipelines Map/Filter/Reduce)</h3>
-          <pre><code class="elixir">
-users
-|> Enum.filter(&(&1.is_active))
-|> Enum.map(&(&1.email))
-
-users
-|> Enum.group_by(&(&1.country))
-|> Enum.map(fn {country, users} -> {country, length(users)} end)
-|> Enum.into(%{})
-
-# Ou de forma mais concisa
-users
-|> Stream.filter(&(&1.is_active))
-|> Stream.map(&(&1.email))
-|> Stream.map(&String.downcase/1)
-|> Enum.take(100)  # Lazy evaluation!
-          </code></pre>
-        </section>
-
-        <section>
-          <h2>Quando Objetos São Excelentes</h2>
-          <ul>
-            <li><strong>Entidades com estado rico:</strong> Personagens de jogos, componentes de UI</li>
-            <li><strong>Modelos de domínio complexos:</strong> Sistemas com comportamentos profundos</li>
-            <li><strong>Encapsulamento de protocolos:</strong> Máquinas de estado complexas</li>
-            <li><strong>APIs que modelam "coisas":</strong> Quando a metáfora de objeto é natural</li>
-          </ul>
-          <div class="fragment">
-            <p><em>A chave é escolher a ferramenta certa para cada problema, não dogma.</em></p>
-          </div>
         </section>
 
         <section>
           <h2>Benefícios das Funções de Ordem Superior</h2>
           <ul>
-            <li class="fragment"><strong>Flexibilidade extrema:</strong> Comportamento como parâmetro</li>
-            <li class="fragment"><strong>Reuso sem herança:</strong> Composição de funcionalidades</li>
-            <li class="fragment"><strong>Código mais conciso:</strong> Menos boilerplate</li>
-            <li class="fragment"><strong>Lazy evaluation:</strong> Processamento sob demanda</li>
-            <li class="fragment"><strong>Paralelização natural:</strong> Map/reduce distribuído</li>
+            <li><strong>Flexibilidade:</strong> Comportamento como parâmetro</li>
+            <li><strong>Reuso sem herança:</strong> Menos boilerplate</li>
           </ul>
         </section>
 
         <!-- Part 4: The Compound Effect -->
         <section>
           <h1>Parte 4</h1>
-          <h2>O Efeito Composto</h2>
+          <h2>Sinergia</h2>
         </section>
 
         <section>
           <h2>Como os Princípios Se Reforçam</h2>
-          <div class="fragment">
-            <h3>A Sinergia</h3>
-            <p><strong>Dados Imutáveis</strong> + <strong>Funções Puras</strong> + <strong>Funções de Ordem Superior</strong></p>
-          </div>
-          <div class="fragment">
-            <h3>Propriedades Emergentes</h3>
-            <ul>
-              <li>Concorrência massiva sem locks</li>
-              <li>Composição infinita de comportamentos</li>
-              <li>Debugging através de transformações</li>
-              <li>Otimizações agressivas do compilador</li>
-            </ul>
-          </div>
+          <ul>
+            <li>Concorrência massiva sem locks</li>
+            <li>Composição explícita de comportamentos</li>
+            <li>Maior manutenibilidade</li>
+            <li>Facilidade de teste</li>
+          </ul>
         </section>
 
         <section>
-          <h2>Estudo de Caso: Paradigmas ML/Data Science</h2>
+          <h2>Estudo de Caso</h2>
           <h3>NumPy/PyTorch (OOP) vs Nx/Axon (Funcional)</h3>
         </section>
 
         <section>
-          <h2>A Complexidade Stateful (PyTorch)</h2>
+          <h2>PyTorch</h2>
           <pre><code class="python">
-# PyTorch - Gerenciando estado mutável em todo lugar
 model = MyModel()
 optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
 scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=10)
@@ -579,25 +553,24 @@ scaler = torch.cuda.amp.GradScaler()
 
 # Loop de treinamento com mutação a cada passo
 for epoch in range(num_epochs):
-    model.train()  # Muda estado do modelo
+    model.train()
     for batch in dataloader:
-        optimizer.zero_grad()        # Muta estado do optimizer
+        optimizer.zero_grad()
 
         with torch.cuda.amp.autocast():
-            outputs = model(batch)   # Pesos do modelo podem mudar
+            outputs = model(batch)
             loss = criterion(outputs, targets)
 
-        scaler.scale(loss).backward()  # Muta gradientes
-        scaler.step(optimizer)         # Muta pesos do modelo
-        scaler.update()                # Muta estado do scaler
-        scheduler.step()               # Muta learning rate
+        scaler.scale(loss).backward()
+        scaler.step(optimizer)
+        scaler.update()
+        scheduler.step()
           </code></pre>
         </section>
 
         <section>
-          <h2>A Abordagem Funcional (Axon)</h2>
+          <h2>Axon / Nx</h2>
           <pre><code class="elixir">
-# Axon - Funções puras e dados imutáveis
 model =
   Axon.input("input")
   |> Axon.dense(128, activation: :relu)
@@ -605,91 +578,54 @@ model =
   |> Axon.dense(10, activation: :softmax)
 
 # Configuração do optimizer como dados imutáveis
-optimizer = Polaris.Optimizers.adam(learning_rate: 0.001)
+{init_fn, update_fn} = Polaris.Optimizers.adam(learning_rate: 0.001)
+
+{init_fn, predict_fn} = Axon.build(model)
+
+params = init_fn.(Nx.template({128, 10}, :f32), %{})
+
+initial_opt_state = init_fn.(params)
 
 # Passo de treinamento como função pura
-defp train_step(model, params, optimizer_state, batch) do
-  {loss, gradients} = value_and_grad(model, params, batch)
-  {updates, new_optimizer_state} = Polaris.Updates.apply(optimizer, gradients, optimizer_state)
+defp train_step(model, params, optimizer_state, predict_fn, loss_fn, optimizer_update_fn, batch) do
+  {loss, gradients} = value_and_grad(params, fn params -> predict_fn.(params, batch) |> loss_fn.() end)
+  {updates, new_optimizer_state} = optimizer_update_fn.(gradients, optimizer_state, params)
   new_params = Polaris.Updates.apply_updates(params, updates)
   {new_params, new_optimizer_state, loss}
 end
-          </code></pre>
-        </section>
 
-        <section>
-          <h2>A Abordagem Funcional (Axon) - Continuação</h2>
-          <pre><code class="elixir">
 # Loop de treinamento com threading explícito de estado
 {final_params, _final_opt_state} =
   Enum.reduce(batches, {initial_params, initial_opt_state},
     fn batch, {params, opt_state} ->
       {new_params, new_opt_state, _loss} =
-        train_step(model, params, opt_state, batch)
+        train_step(model, params, opt_state, predict_fn, loss_fn, optimizer_update_fn, batch)
       {new_params, new_opt_state}
     end)
           </code></pre>
         </section>
 
         <section>
-          <h2>Por Que Isso Importa?</h2>
-          <div style="display: flex; justify-content: space-between;">
-            <div style="width: 45%;">
-              <h3>PyTorch</h3>
-              <ul>
-                <li>Rastrear 5+ objetos mutáveis</li>
-                <li>Mudanças de estado ocultas</li>
-                <li>Potenciais race conditions</li>
-                <li>Debugging complexo</li>
-              </ul>
-            </div>
-            <div style="width: 45%;">
-              <h3>Axon</h3>
-              <ul>
-                <li>Threading explícito de estado</li>
-                <li>Todas as transformações visíveis</li>
-                <li>Naturalmente paralelizável</li>
-                <li>Estado sempre consistente</li>
-              </ul>
-            </div>
-          </div>
-          <div class="fragment">
-            <p><strong>Insight Chave:</strong> Mesmo em ML crítico para performance, princípios funcionais tornam o gerenciamento de estado explícito e previsível.</p>
-          </div>
-        </section>
-
-        <section>
-          <h2>Emergência Arquitetural</h2>
-          <h3>Dos Princípios aos Padrões</h3>
-          <ul>
-            <li class="fragment"><strong>Modelo de Atores:</strong> Como a imutabilidade permite message passing</li>
-            <li class="fragment"><strong>Arquitetura de Pipeline:</strong> Funções puras como estágios composáveis</li>
-            <li class="fragment"><strong>Árvores de Supervisão:</strong> "Let it crash" como estratégia de tratamento de erros</li>
-          </ul>
-        </section>
-
-        <section>
-          <h2>Comparação Arquitetural Real</h2>
-          <div style="display: flex; justify-content: space-between;">
-            <div style="width: 45%;">
-              <h3>Tradicional</h3>
-              <ul>
-                <li>Arquitetura em camadas</li>
-                <li>Estado mutável compartilhado</li>
-                <li>Locks para coordenação</li>
-                <li>Tratamento defensivo de erros</li>
-              </ul>
-            </div>
-            <div style="width: 45%;">
-              <h3>Funcional</h3>
-              <ul>
-                <li>Pipelines de transformação</li>
-                <li>Processos isolados</li>
-                <li>Message passing sem locks</li>
-                <li>"Fail fast" com recuperação</li>
-              </ul>
-            </div>
-          </div>
+          <h2>Quais as principais diferenças?</h2>
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.8em; background-color: #f5f5f5;">
+            <thead>
+              <tr>
+                <th style="border: 1px solid #ddd; padding: 12px; text-align: left;">PyTorch</th>
+                <th style="border: 1px solid #ddd; padding: 12px; text-align: left;">Axon</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="border: 1px solid #ddd; padding: 12px; vertical-align: top;">Mudanças de estado implícitas</td>
+                <td style="border: 1px solid #ddd; padding: 12px; vertical-align: top;">Threading explícito de estado</td>
+              </tr>
+              <tr>
+                <td style="border: 1px solid #ddd; padding: 12px; vertical-align: top;">Debugging complexo</td>
+                <td style="border: 1px solid #ddd; padding: 12px; vertical-align: top;">Todas as transformações são visíveis</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="small">Mesmo em ML crítico em desempenho, princípios funcionais simplificam o gerenciamento de estado.</p>
         </section>
 
         <section>
@@ -723,67 +659,11 @@ end
         </section>
 
         <section>
-          <h2>O Padrão Emergente</h2>
-          <pre><code class="elixir">
-# Sistema de chat em tempo real
-defmodule ChatRoom do
-  use GenServer
-
-  # Estado imutável
-  defstruct users: %{}, messages: []
-
-  # Funções puras para transformações
-  def add_user(%__MODULE__{users: users} = state, user) do
-    %{state | users: Map.put(users, user.id, user)}
-  end
-
-  def add_message(%__MODULE__{messages: messages} = state, message) do
-    %{state | messages: [message | messages]}
-  end
-
-  # Coordenação através de message passing
-  def handle_cast({:join, user}, state) do
-    new_state = add_user(state, user)
-    broadcast_user_joined(user)
-    {:noreply, new_state}
-  end
-end
-          </code></pre>
-        </section>
-
-        <!-- Closing -->
-        <section>
-          <h2>Insight Chave</h2>
-          <h3>Paradigmas não são apenas sintaxe—são filosofias de design</h3>
-          <div class="fragment">
-            <p>Cada abordagem otimiza para diferentes tipos de complexidade:</p>
-            <ul>
-              <li><strong>OOP:</strong> Excelente para modelar entidades complexas</li>
-              <li><strong>FP:</strong> Excelente para transformações de dados e concorrência</li>
-            </ul>
-          </div>
-        </section>
-
-        <section>
-          <h2>Principais Takeaways</h2>
-          <ul>
-            <li class="fragment"><strong>Imutabilidade</strong> elimina uma classe inteira de bugs</li>
-            <li class="fragment"><strong>Funções puras</strong> simplificam testes e raciocínio</li>
-            <li class="fragment"><strong>Funções de ordem superior</strong> oferecem flexibilidade sem herança</li>
-            <li class="fragment"><strong>Juntos</strong>, eles criam propriedades emergentes poderosas</li>
-          </ul>
-          <div class="fragment">
-            <p><em>A escolha do paradigma molda fundamentalmente como você pensa sobre problemas.</em></p>
-          </div>
-        </section>
-
-        <section>
-          <h2>Call to Action</h2>
           <h3>Experimente pensar funcionalmente sobre seu próximo problema de design</h3>
           <div class="fragment">
             <p>Perguntas para se fazer:</p>
             <ul>
-              <li>"E se eu não pudesse mutar esse estado?"</li>
+              <li>"E se eu não pudesse modificar esse estado?"</li>
               <li>"Como posso tornar essa função pura?"</li>
               <li>"Posso passar comportamento como parâmetro?"</li>
             </ul>
